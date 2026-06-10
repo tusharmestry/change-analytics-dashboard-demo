@@ -1,0 +1,196 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.dash2{background:#0f1117;color:#e8eaf0;min-height:100vh;border-radius:12px;overflow:hidden;font-family:var(--font-sans)}
+.topbar{background:#161b27;border-bottom:1px solid #2a3045;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.topbar-title{font-size:15px;font-weight:500;color:#c8d0e8}
+.topbar-sub{font-size:12px;color:#556;margin-top:2px}
+.badge{font-size:11px;background:#1e3a5f;color:#63a4ff;padding:4px 10px;border-radius:20px;border:1px solid #2a5090}
+.sec{padding:18px 24px 0}
+.sec-lbl{font-size:11px;color:#445;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;font-weight:500}
+.kpi-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:18px}
+.kpi{background:#161b27;border:1px solid #2a3045;border-radius:10px;padding:13px 14px}
+.kv{font-size:24px;font-weight:500;line-height:1}
+.kl{font-size:10px;color:#556;margin-top:5px}
+.kd{font-size:10px;margin-top:3px}
+.up{color:#4caf82}.dn{color:#e05c5c}.neu{color:#667}
+.blue{color:#63a4ff}.green{color:#4caf82}.amber{color:#e8a838}.red{color:#e05c5c}.purple{color:#a97dff}.teal{color:#3ec9a7}
+.row2{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-bottom:16px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px}
+.row4{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.panel{background:#161b27;border:1px solid #2a3045;border-radius:10px;padding:16px}
+.ptitle{font-size:12px;font-weight:500;color:#8090a8;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex-shrink:0}
+.dblue{background:#63a4ff}.dgreen{background:#4caf82}.damber{background:#e8a838}.dred{background:#e05c5c}.dpurple{background:#a97dff}.dteal{background:#3ec9a7}.dorange{background:#e07838}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{color:#445;font-weight:500;text-align:left;padding:5px 8px;border-bottom:1px solid #1e2535;font-size:11px}
+td{padding:6px 8px;border-bottom:1px solid #1a2030;color:#b8c0d0}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:500}
+.pg{background:#0d2e1f;color:#4caf82;border:1px solid #1a4d2e}
+.pa{background:#2d1f05;color:#e8a838;border:1px solid #4d3208}
+.pr{background:#2d0d0d;color:#e05c5c;border:1px solid #4d1515}
+.pb{background:#0d1f3a;color:#63a4ff;border:1px solid #1a3570}
+.pp{background:#1a0d2a;color:#a97dff;border:1px solid #3a1a5a}
+.pgr{background:#1a1f2a;color:#667;border:1px solid #2a3045}
+.bar-wrap{margin-top:2px}
+.br{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:11px}
+.bl{width:110px;color:#778;flex-shrink:0;text-align:right}
+.bt{flex:1;height:9px;background:#1e2535;border-radius:4px;overflow:hidden}
+.bf{height:100%;border-radius:4px}
+.bn{width:40px;text-align:right;color:#b8c0d0}
+.churn-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.churn-card{background:#0d1117;border:1px solid #1e2535;border-radius:8px;padding:12px}
+.churn-val{font-size:22px;font-weight:500}
+.churn-lbl{font-size:10px;color:#556;margin-top:4px}
+.churn-sub{font-size:10px;margin-top:3px}
+.change-type-row{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.ct-pill{padding:6px 12px;border-radius:6px;font-size:11px;font-weight:500;flex:1;text-align:center;min-width:80px}
+.timeline{margin-top:4px}
+.tl-row{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:11px}
+.tl-week{width:36px;color:#556;flex-shrink:0}
+.tl-bar{flex:1;height:16px;background:#1e2535;border-radius:4px;overflow:hidden;position:relative}
+.tl-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:6px;font-size:10px;color:rgba(255,255,255,.8)}
+.tl-num{width:48px;text-align:right;color:#b8c0d0}
+.wl-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #1a2030;font-size:11px;color:#a0aac0}
+.wl-row:last-child{border-bottom:none}
+.footer{background:#0d1017;border-top:1px solid #1e2535;padding:10px 24px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#334}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:10px;background:#1a2030;color:#445;padding:3px 8px;border-radius:4px;margin-right:4px}
+</style>
+
+<div class="dash2">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title">40K Change Analytics Dashboard</div>
+      <div class="topbar-sub">MCD Mastersheet · MCI · QA · Athena Snapshot &nbsp;|&nbsp; Week 23 · May 19–25, 2025 · APAC &amp; EU</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span class="badge">v3.4.3</span>
+      <span class="badge" style="background:#1a2e1a;color:#4caf82;border-color:#2a4d2a">175,482 features</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-lbl">Change KPIs — This Week</div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kv blue">12,840</div><div class="kl">Total Changes Detected</div><div class="kd up">↑ 8.4% vs W22</div></div>
+      <div class="kpi"><div class="kv amber">7,214</div><div class="kl">Attribute Changes</div><div class="kd up">↑ 5.1%</div></div>
+      <div class="kpi"><div class="kv purple">3,488</div><div class="kl">Geometry Changes</div><div class="kd up">↑ 12.3%</div></div>
+      <div class="kpi"><div class="kv teal">2,138</div><div class="kl">Both Attr + Geom</div><div class="kd dn">↑ 9.8%</div></div>
+      <div class="kpi"><div class="kv red">1,842</div><div class="kl">Churn Conflicts</div><div class="kd dn">↑ 182 new</div></div>
+      <div class="kpi"><div class="kv green">88.4%</div><div class="kl">Change Resolution Rate</div><div class="kd up">↑ 2.1 pts</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="row2">
+      <div class="panel">
+        <div class="ptitle"><span class="dot dblue"></span>Weekly Change Volume Trend (Last 6 Weeks)</div>
+        <div class="timeline">
+          <div class="tl-row"><div class="tl-week">W18</div><div class="tl-bar"><div class="tl-fill" style="width:52%;background:#1a3060">6,720</div></div><div class="tl-num">6,720</div></div>
+          <div class="tl-row"><div class="tl-week">W19</div><div class="tl-bar"><div class="tl-fill" style="width:60%;background:#1a3060">7,810</div></div><div class="tl-num">7,810</div></div>
+          <div class="tl-row"><div class="tl-week">W20</div><div class="tl-bar"><div class="tl-fill" style="width:68%;background:#1e3a70">8,840</div></div><div class="tl-num">8,840</div></div>
+          <div class="tl-row"><div class="tl-week">W21</div><div class="tl-bar"><div class="tl-fill" style="width:76%;background:#1e3a70">9,920</div></div><div class="tl-num">9,920</div></div>
+          <div class="tl-row"><div class="tl-week">W22</div><div class="tl-bar"><div class="tl-fill" style="width:90%;background:#1a4a5a">11,840</div></div><div class="tl-num">11,840</div></div>
+          <div class="tl-row"><div class="tl-week">W23</div><div class="tl-bar"><div class="tl-fill" style="width:100%;background:#1a5a6a">12,840</div></div><div class="tl-num">12,840</div></div>
+        </div>
+        <div style="margin-top:14px">
+          <div class="ptitle" style="margin-bottom:8px"><span class="dot damber"></span>Change Type Distribution</div>
+          <div class="change-type-row">
+            <div class="ct-pill" style="background:#2d1f05;color:#e8a838;border:1px solid #4d3208">Attribute Only<br><span style="font-size:16px;font-weight:500">56.2%</span></div>
+            <div class="ct-pill" style="background:#1a0d2a;color:#a97dff;border:1px solid #3a1a5a">Geometry Only<br><span style="font-size:16px;font-weight:500">27.2%</span></div>
+            <div class="ct-pill" style="background:#0d2535;color:#3ec9a7;border:1px solid #1a4a5a">Both<br><span style="font-size:16px;font-weight:500">16.6%</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ptitle"><span class="dot damber"></span>Top Changed Attributes</div>
+        <div class="bar-wrap">
+          <div class="br"><div class="bl">Speed Limit</div><div class="bt"><div class="bf" style="width:88%;background:#4a3208"></div></div><div class="bn">2,240</div></div>
+          <div class="br"><div class="bl">Lane Count</div><div class="bt"><div class="bf" style="width:74%;background:#4a3208"></div></div><div class="bn">1,880</div></div>
+          <div class="br"><div class="bl">Dir. Travel</div><div class="bt"><div class="bf" style="width:60%;background:#4a3208"></div></div><div class="bn">1,512</div></div>
+          <div class="br"><div class="bl">Road Class</div><div class="bt"><div class="bf" style="width:50%;background:#4a3208"></div></div><div class="bn">1,280</div></div>
+          <div class="br"><div class="bl">Access Restr.</div><div class="bt"><div class="bf" style="width:38%;background:#4a3208"></div></div><div class="bn">968</div></div>
+          <div class="br"><div class="bl">Toll Info</div><div class="bt"><div class="bf" style="width:22%;background:#4a3208"></div></div><div class="bn">562</div></div>
+          <div class="br"><div class="bl">Junction Type</div><div class="bt"><div class="bf" style="width:16%;background:#4a3208"></div></div><div class="bn">412</div></div>
+          <div class="br"><div class="bl">Other</div><div class="bt"><div class="bf" style="width:10%;background:#4a3208"></div></div><div class="bn">360</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="row3">
+      <div class="panel">
+        <div class="ptitle"><span class="dot dred"></span>Churn Conflict Analysis</div>
+        <div class="churn-grid">
+          <div class="churn-card"><div class="churn-val red">842</div><div class="churn-lbl">Repeat Conflicts</div><div class="churn-sub dn">3rd+ occurrence</div></div>
+          <div class="churn-card"><div class="churn-val amber">620</div><div class="churn-lbl">New Conflicts</div><div class="churn-sub dn">First detected W23</div></div>
+          <div class="churn-card"><div class="churn-val green">280</div><div class="churn-lbl">Resolved</div><div class="churn-sub up">Closed this week</div></div>
+          <div class="churn-card"><div class="churn-val blue">100</div><div class="churn-lbl">Escalated</div><div class="churn-sub neu">To senior QA</div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ptitle"><span class="dot dpurple"></span>Athena Compliance — Reconciliation</div>
+        <table>
+          <thead><tr><th>Bucket</th><th>Count</th><th>Δ W22</th></tr></thead>
+          <tbody>
+            <tr><td>✓ Match</td><td><span class="green">168,420</span></td><td class="up">+1,240</td></tr>
+            <tr><td>⚠ Conflict</td><td><span class="red">4,210</span></td><td class="dn">+182</td></tr>
+            <tr><td>↑ Missing in DB</td><td><span class="amber">1,640</span></td><td class="dn">+38</td></tr>
+            <tr><td>↓ Review Unmapped</td><td><span style="color:#667">820</span></td><td class="up">-14</td></tr>
+            <tr><td>∅ Truth Unmapped</td><td><span style="color:#667">392</span></td><td class="neu">+0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <div class="ptitle"><span class="dot dgreen"></span>Change by Project Tag</div>
+        <div class="bar-wrap">
+          <div class="br"><div class="bl">APAC-HD-2025</div><div class="bt"><div class="bf" style="width:92%;background:#0d3a5a"></div></div><div class="bn">4,840</div></div>
+          <div class="br"><div class="bl">EU-Lane-Q2</div><div class="bt"><div class="bf" style="width:70%;background:#0d3a5a"></div></div><div class="bn">3,680</div></div>
+          <div class="br"><div class="bl">IN-Express</div><div class="bt"><div class="bf" style="width:50%;background:#0d3a5a"></div></div><div class="bn">2,620</div></div>
+          <div class="br"><div class="bl">NA-Freeway</div><div class="bt"><div class="bf" style="width:32%;background:#1a4a3a"></div></div><div class="bn">1,680</div></div>
+          <div class="br"><div class="bl">MENA-Urban</div><div class="bt"><div class="bf" style="width:18%;background:#1a4a3a"></div></div><div class="bn">960</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="row4">
+      <div class="panel">
+        <div class="ptitle"><span class="dot dteal"></span>Whitelist Validation Summary — Sheet 26.15</div>
+        <div class="wl-row"><span>VAL-26.15-001 · Topology Fix</span><span class="pill pb">Whitelisted</span></div>
+        <div class="wl-row"><span>VAL-26.15-008 · Lane Width</span><span class="pill pa">Pending Review</span></div>
+        <div class="wl-row"><span>VAL-26.15-014 · Access Restr.</span><span class="pill pg">Approved</span></div>
+        <div class="wl-row"><span>VAL-26.15-022 · Junction Type</span><span class="pill pr">Rejected</span></div>
+        <div class="wl-row"><span>VAL-26.15-031 · Speed Conflict</span><span class="pill pb">Whitelisted</span></div>
+        <div class="wl-row"><span>VAL-26.12-003 · Dir. Travel</span><span class="pill pa">Pending Review</span></div>
+      </div>
+      <div class="panel">
+        <div class="ptitle"><span class="dot dorange"></span>Top Change Conflict Feature Dossier</div>
+        <table>
+          <thead><tr><th>Feature ID</th><th>Change</th><th>Athena</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td style="font-family:var(--font-mono);font-size:10px">FID-20250047</td><td>Attr+Geom</td><td><span class="red">Conflict</span></td><td><span class="pill pr">Open</span></td></tr>
+            <tr><td style="font-family:var(--font-mono);font-size:10px">FID-20250103</td><td>Geometry</td><td><span class="amber">Missing</span></td><td><span class="pill pb">Escalated</span></td></tr>
+            <tr><td style="font-family:var(--font-mono);font-size:10px">FID-20250218</td><td>Attribute</td><td><span class="red">Conflict</span></td><td><span class="pill pa">Review</span></td></tr>
+            <tr><td style="font-family:var(--font-mono);font-size:10px">FID-20250291</td><td>Attr+Geom</td><td><span class="red">Conflict</span></td><td><span class="pill pr">Open</span></td></tr>
+            <tr><td style="font-family:var(--font-mono);font-size:10px">FID-20250388</td><td>Attribute</td><td><span class="green">Match</span></td><td><span class="pill pg">Closed</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div>
+      <span class="tag"><i class="ti ti-cpu" aria-hidden="true"></i> Python 3.11</span>
+      <span class="tag"><i class="ti ti-table" aria-hidden="true"></i> Pandas</span>
+      <span class="tag"><i class="ti ti-file-type-html" aria-hidden="true"></i> Pure HTML/JS</span>
+      <span class="tag"><i class="ti ti-database" aria-hidden="true"></i> Parquet Cache</span>
+      <span class="tag"><i class="ti ti-map" aria-hidden="true"></i> HD Map · Spatial</span>
+    </div>
+    <div style="color:#334">40K Change Analytics Engine v3.4.3 &nbsp;·&nbsp; All data synthetic &amp; anonymised</div>
+  </div>
+</div>
